@@ -1,0 +1,137 @@
+{
+  "schema": "pc-manifest/1",
+  "problem": "PC-011237",
+  "file_count": 26,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 59,
+      "sha256": "6373689ec424b1af04646df44d873125818790dfe93404357a8a98f65833c39c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 510,
+      "sha256": "50b6dbeca0d53db81378e3325a57f0c49ff1d9cb09156f7ba208dccf6074c497"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6634,
+      "sha256": "4bad81792ae256da35511b82947100365d3785b63cbc1feadd43f8defa77fd21"
+    },
+    {
+      "path": "data/disk_solver_results.json",
+      "bytes": 169015,
+      "sha256": "a486ad63067ecf1821388424ea14ffc6463de8e486cda5780aa6d69c8d56574e"
+    },
+    {
+      "path": "data/legacy_audit.json",
+      "bytes": 6759,
+      "sha256": "55ff44ff3960322ba964b3559e538240c524734cb7cd606c928b27bd4d70b7d1"
+    },
+    {
+      "path": "data/primary_source_audit.json",
+      "bytes": 10313,
+      "sha256": "3f1db66710be88b6b7d0610cc66de8f375ab7abbac0ebc4992a5f1b6d93b7020"
+    },
+    {
+      "path": "data/theorem1_bounds.json",
+      "bytes": 57331,
+      "sha256": "c46de31ab68caf145e197685a04043b9ec4256b569bea2a7024eaac72f40d5f7"
+    },
+    {
+      "path": "data/theorem2_two_phase.json",
+      "bytes": 69908,
+      "sha256": "7cdb1a779863a9abbb188d843f4b14b2906b8af594abd3a3fc1ffc57f978f554"
+    },
+    {
+      "path": "data/theorem3_pde_martingale.json",
+      "bytes": 4532,
+      "sha256": "98772e65d9885a7a60df5b11c517fe82d4b231c65f1e318c1bb27ff984c1a729"
+    },
+    {
+      "path": "data/theorem4_gas_drag.json",
+      "bytes": 12178,
+      "sha256": "c70ea88ebad9a4b26ddb4b07fcd5b54144f60688a188a02350f94703e14d8a74"
+    },
+    {
+      "path": "data/theorem5_synthesis.json",
+      "bytes": 24531,
+      "sha256": "e422cd0c66fd998fb294aacf3c2aa5541e6b14ca629d035c21d9b93026b50c1b"
+    },
+    {
+      "path": "log.md",
+      "bytes": 4753,
+      "sha256": "92457a4c3193079df4fe33ee9c3305efe977c1c4b02affe98c36537c50e42ebc"
+    },
+    {
+      "path": "proof.md",
+      "bytes": 16207,
+      "sha256": "fe0664d4be2434ff1e893031cd607865099141653d5d72944959664bdc055d33"
+    },
+    {
+      "path": "src/audit_legacy.py",
+      "bytes": 7558,
+      "sha256": "f7ace7ecb1aea2459614e826971eabeec35f2cb75be71efe2731e91dcd4643db"
+    },
+    {
+      "path": "src/audit_primary_sources.py",
+      "bytes": 13646,
+      "sha256": "e2c9af3027a078cc47c8405e64a04a0a35a90398d2277a66e8455199ac5cb1d8"
+    },
+    {
+      "path": "src/build_manifest.py",
+      "bytes": 2869,
+      "sha256": "83fc95dcbd71bab69630fbdf53641bf88f7e4466b2054a177c9d128b978d6e39"
+    },
+    {
+      "path": "src/constants.py",
+      "bytes": 2719,
+      "sha256": "da56f4b044257660c9fec0247d104098e2d88b918a3c97f09f22922248589132"
+    },
+    {
+      "path": "src/disk_solver.cpp",
+      "bytes": 37669,
+      "sha256": "a0883d1685778ce79e11eec71aad30118b96f1de93da8debedd70877ce304d55"
+    },
+    {
+      "path": "src/prove_theorem_1.py",
+      "bytes": 20402,
+      "sha256": "0c6d1aa19e06bb38dce2e58c3876d541221b918cd06904e452bb91a906317c0f"
+    },
+    {
+      "path": "src/prove_theorem_2.py",
+      "bytes": 14054,
+      "sha256": "e139596a88b4d2c6f5a335bda7146ba1fa0c72c1fe494015308f09323fdacde1"
+    },
+    {
+      "path": "src/prove_theorem_3.py",
+      "bytes": 12019,
+      "sha256": "40c80552292bfe9dd9b2265026d30544fd38ee1d01470dacc0a74b49d4e6a780"
+    },
+    {
+      "path": "src/prove_theorem_4.py",
+      "bytes": 14343,
+      "sha256": "17a0f8602f441ffa43ca565491a683ba669ee5fdcb9dedd62c63bf27e9ba4437"
+    },
+    {
+      "path": "src/prove_theorem_5.py",
+      "bytes": 10607,
+      "sha256": "314a1364efa9b36cfa02ebd362f5bf940bf8e5dfc52b32fdd4686ac569d9d3e9"
+    },
+    {
+      "path": "src/tamper_suite.py",
+      "bytes": 7498,
+      "sha256": "ae19700bb6a79f5f301347fe777efb74761a09f45e63a3fca4ae3fc8c5f6d55f"
+    },
+    {
+      "path": "trace/events.jsonl",
+      "bytes": 246642,
+      "sha256": "89eb453481f3f99930434c3d8fb595c6319bb36e131ba2c382fcda847fdb6f4e"
+    },
+    {
+      "path": "verify.sh",
+      "bytes": 1921,
+      "sha256": "6b7debce464499d7f18d8a449160c8ed4db628985a887f57ff11e42856c765dc"
+    }
+  ]
+}

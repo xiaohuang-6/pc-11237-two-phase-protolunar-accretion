@@ -1,0 +1,263 @@
+{
+  "schema": "pc-primary-audit/1",
+  "problem": "PC-011237",
+  "checked_count": 14,
+  "flagged_count": 5,
+  "manual_only_count": 12,
+  "checked_by_calculation": [
+    {
+      "id": "PS01_SC12_Eq24_c_l0",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (24), p. 28",
+      "quantity": "coefficient of L_d/(M_d sqrt(G M_E a_R))",
+      "printed_value": 1.14,
+      "computed_value": 1.1409549737146478,
+      "rel_diff": 0.00083769624091923,
+      "tol_rel": 0.01,
+      "status": "MATCH",
+      "note": "Using printed sqrt(a_R/R_E)=1.7, a_1/R_E=6.2"
+    },
+    {
+      "id": "PS02_SC12_Eq24_c_0",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (24), p. 28",
+      "quantity": "constant intercept magnitude",
+      "printed_value": 0.67,
+      "computed_value": 0.6711499845380282,
+      "rel_diff": 0.001716394832877866,
+      "tol_rel": 0.01,
+      "status": "MATCH",
+      "note": "Using printed a_1/R_E=6.2"
+    },
+    {
+      "id": "PS03_SC12_Eq24_c_esc",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (24), p. 28",
+      "quantity": "coefficient of -M_inf/M_d",
+      "printed_value": 2.3,
+      "computed_value": 1.6922129883552393,
+      "rel_diff": 0.26425522245424377,
+      "tol_rel": 0.05,
+      "status": "FLAGGED_DISCREPANCY",
+      "note": "Exact Eq. (22) conservation yields (sqrt(2*a1/RE)-1)/(sqrt(a1/RE)-1)=1.692, whereas omitting -1 yields 2.363 (printed 2.3)."
+    },
+    {
+      "id": "PS04_SC12_Eq2_tau_WC",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (2), p. 4",
+      "quantity": "tau_WC at r_d=a_R, M_d=M_L (sigma=M_L/(pi*a_R^2)) [yr]",
+      "printed_value": 0.8,
+      "computed_value": 0.8340091962407793,
+      "rel_diff": 0.04251149530097406,
+      "tol_rel": 0.1,
+      "status": "MATCH",
+      "note": "Evaluated at sigma = M_L / (pi*a_R^2); using exact annulus pi*(a_R^2-R_E^2) gives 0.647 yr."
+    },
+    {
+      "id": "PS05_SC12_Eq3_Toomre_Q",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (3), p. 5",
+      "quantity": "Toomre Q for silicate vapor at 2000 K, sigma=1e7, r=R_E",
+      "printed_value": 52.0,
+      "computed_value": 52.15997166045425,
+      "rel_diff": 0.0030763780856585864,
+      "tol_rel": 0.1,
+      "status": "MATCH",
+      "note": "Evaluated at r_d = R_E, T = 2000 K, gamma = 1.4, mu = 30 g/mol, sigma = 1e7 g/cm^2 (verified on p. 5 PNG)."
+    },
+    {
+      "id": "PS06_SC12_Eq6_tau_TS",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (6), p. 5",
+      "quantity": "tau_TS [yr] at r_d=a_R, M_d=M_L retaining exact 8/9 factor from Eq. (4)",
+      "printed_value": 50.0,
+      "computed_value": 65.86884712455463,
+      "rel_diff": 0.31737694249109266,
+      "tol_rel": 0.15,
+      "status": "FLAGGED_DISCREPANCY",
+      "note": "Evaluated at sigma = M_L / (pi*(a_R^2 - R_E^2)); Eq. (5) omits factor 8/9 from Eq. (4)."
+    },
+    {
+      "id": "PS07_SC12_Eq8_sigma_trans",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (8), p. 6",
+      "quantity": "sigma_trans [g/cm^2] at r_d=a_R, T_p=2000 K (exact 8/9)",
+      "printed_value": 1700000.0,
+      "computed_value": 1664470.7073921894,
+      "rel_diff": 0.0208995838869474,
+      "tol_rel": 0.1,
+      "status": "MATCH",
+      "note": "SC12 Eq. (8) drops 8/9 factor; exact (8/9)^(1/3) = 0.9615 shift."
+    },
+    {
+      "id": "PS08_Nak24_R_tau1",
+      "source": "arXiv:2404.18145 (Nakajima et al. 2024)",
+      "locator": "Sec. 1.2, p. 3",
+      "quantity": "R_p at tau_f = 1 [km]",
+      "printed_value": 1.8,
+      "computed_value": 1.681944,
+      "rel_diff": 0.06558666666666663,
+      "tol_rel": 0.05,
+      "status": "FLAGGED_DISCREPANCY",
+      "note": "Newton regime C_D=0.44, rho_g=40 kg/m^3, rho_p=3000 kg/m^3, r=3 R_E, eta=0.04"
+    },
+    {
+      "id": "PS09_Nak24_t_drift_tau1",
+      "source": "arXiv:2404.18145 (Nakajima et al. 2024)",
+      "locator": "Sec. 1.2, p. 3",
+      "quantity": "residence time r/v_r at tau_f = 1 [days]",
+      "printed_value": 1.21,
+      "computed_value": 1.2110182444300233,
+      "rel_diff": 0.0008415243223333027,
+      "tol_rel": 0.05,
+      "status": "MATCH",
+      "note": "Maximum radial drift speed |v_r| = eta * v_K at tau_f = 1"
+    },
+    {
+      "id": "PS10_Nak24_t_cool",
+      "source": "arXiv:2404.18145 (Nakajima et al. 2024)",
+      "locator": "Sec. 1.2, p. 3",
+      "quantity": "radiative cooling timescale [yr]",
+      "printed_value": 10.0,
+      "computed_value": 9.542189584488543,
+      "rel_diff": 0.045781041551145665,
+      "tol_rel": 0.15,
+      "status": "MATCH",
+      "note": "M_disk=0.015 M_E, L=1.2e7 J/kg, C_p=1e3 J/kg/K, dT=2000 K, T_ph=2000 K, r=3 R_E"
+    },
+    {
+      "id": "PS11_Nak24_t_settle_2km",
+      "source": "arXiv:2404.18145 (Nakajima et al. 2024)",
+      "locator": "Sec. 1.2, p. 3-4",
+      "quantity": "vertical settling time int_0^H dz/v_settle = 2H/v_settle(H) for R_p=2 km [days]",
+      "printed_value": 0.22,
+      "computed_value": 0.22776044043452132,
+      "rel_diff": 0.03527472924782416,
+      "tol_rel": 0.1,
+      "status": "MATCH",
+      "note": "Exact integral of dz/dt = -sqrt(k*z) from z=H to 0 with mu=30 g/mol, T=5200 K, C_D=0.44 gives 0.2278 d (naive H/v_settle(H) = 0.1139 d)."
+    },
+    {
+      "id": "PS12_Canup21_1km_drag_hr",
+      "source": "arXiv:2103.02045 (Canup et al. 2021)",
+      "locator": "Sec. 4.4, Eq. (4.2), p. 26",
+      "quantity": "literal Eq. (4.2) tau_GD with C_D=1, rho=3, R=1 km, sigma_G=1e6, H/r=0.3 [hr]",
+      "printed_value": 10.0,
+      "computed_value": 32.738837676468165,
+      "rel_diff": 2.2738837676468164,
+      "tol_rel": 0.35,
+      "status": "FLAGGED_DISCREPANCY",
+      "note": "Literal Eq. (4.2) evaluates to 32.74 hr for C_D=1 (74.41 hr for C_D=0.44) vs printed ~10 hr (factor ~3.3x)."
+    },
+    {
+      "id": "PS13_Couturier26_Eq3_denom_sign",
+      "source": "Couturier et al. (2026, A&A 708, A354)",
+      "locator": "Eq. (3), p. 3",
+      "quantity": "sign of (x - 1) denominator in Mdot_{f,outer} at x=2",
+      "printed_value": -1.0,
+      "computed_value": 1.0,
+      "rel_diff": 2.0,
+      "tol_rel": 0.01,
+      "status": "FLAGGED_DISCREPANCY",
+      "note": "Printed Eq. (3) writes (1 - x) instead of (x - 1) in Mdot_{f,outer} denominator, giving opposite sign when R_out > R_E (text uses positive outflow)."
+    },
+    {
+      "id": "PS14_SC12_EqC6_bessel_const",
+      "source": "arXiv:1210.0932 (Salmon & Canup 2012)",
+      "locator": "Eq. (C6), p. 38",
+      "quantity": "K_1(2/3) + 2 K_0(2/3) constant",
+      "printed_value": 2.51,
+      "computed_value": 2.5195125082587166,
+      "rel_diff": 0.0037898439277756404,
+      "tol_rel": 0.02,
+      "status": "MATCH",
+      "note": "80-dps mpmath evaluation of K_1(2/3) + 2 K_0(2/3)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MR01",
+      "source": "Downey & Canup (2026), Icarus 459, 117208",
+      "doi": "10.1016/j.icarus.2026.117208",
+      "access": "Crossref metadata verified; ScienceDirect HTTP 403 paywall (not bypassed)",
+      "role": "card source 2 (progress)"
+    },
+    {
+      "id": "MR02",
+      "source": "Downey, Canup, Salmon & Rufu (2025), 56th LPSC #2825",
+      "url": "https://www.hou.usra.edu/meetings/lpsc2025/pdf/2825.pdf",
+      "access": "Full 2-page PDF read directly via Ghostscript txtwrite",
+      "role": "settled item 2 (stratified vs well-mixed motivation)"
+    },
+    {
+      "id": "MR03",
+      "source": "Salmon & Canup (2014), Phil. Trans. R. Soc. A 372, 20130256 (arXiv:1412.8080)",
+      "url": "https://arxiv.org/abs/1412.8080",
+      "access": "PDF downloaded and text extracted",
+      "role": "non-canonical disk accretion efficiencies"
+    },
+    {
+      "id": "MR04",
+      "source": "Ward (2012), ApJ 744, 140",
+      "doi": "10.1088/0004-637x/744/2/140",
+      "access": "Crossref metadata verified",
+      "role": "vertical stratification of protolunar disk"
+    },
+    {
+      "id": "MR05",
+      "source": "Ward (2014), Phil. Trans. R. Soc. A 372, 20130250",
+      "doi": "10.1098/rsta.2013.0250",
+      "access": "Crossref & PMC4128268 header XML verified (full XML disallowed by publisher)",
+      "role": "evolution of stratified protolunar disk"
+    },
+    {
+      "id": "MR06",
+      "source": "Charnoz & Michaut (2015), Icarus 260, 440-463",
+      "doi": "10.1016/j.icarus.2015.07.018",
+      "access": "Crossref metadata verified",
+      "role": "1D viscous & thermodynamic evolution"
+    },
+    {
+      "id": "MR07",
+      "source": "Nakajima & Stevenson (2014), Icarus 233, 259-267 (arXiv:1401.3036)",
+      "url": "https://arxiv.org/abs/1401.3036",
+      "access": "PDF downloaded (initial entropy & vapor fractions ~20% vs 80-90%)",
+      "role": "initial thermal state of Moon-forming disk"
+    },
+    {
+      "id": "MR08",
+      "source": "Lock et al. (2018), JGR Planets 123, 910-951 (arXiv:1802.10223)",
+      "url": "https://arxiv.org/abs/1802.10223",
+      "access": "PDF downloaded and text extracted",
+      "role": "synestia & pressure-supported vapor context"
+    },
+    {
+      "id": "MR09",
+      "source": "Mullen & Gammie (2020), ApJL 903, L15 (arXiv:2010.04798)",
+      "url": "https://arxiv.org/abs/2010.04798",
+      "access": "PDF downloaded and text extracted",
+      "role": "magnetized protolunar disk / MRI viscosity context"
+    },
+    {
+      "id": "MR10",
+      "source": "Thompson & Stevenson (1988), ApJ 333, 452-481",
+      "doi": "10.1086/166760",
+      "access": "Referenced via SC12 Eqs. (4)-(8) & Canup+21 Sec. 4.3.2 (paywalled journal scan)",
+      "role": "foundational two-phase disk model"
+    },
+    {
+      "id": "MR11",
+      "source": "Ida, Canup & Stewart (1997), Nature 389, 353-357",
+      "doi": "10.1038/389353a0",
+      "access": "Referenced via SC12 Sec. 4.3.2 & Canup+21 Eq. (3.2) (Crossref 404 on old Nature DOI)",
+      "role": "foundational N-body lunar accretion scaling"
+    },
+    {
+      "id": "MR12",
+      "source": "Couturier et al. (2026), A&A 708, A354 Table 3",
+      "url": "https://www.ncorpion.com/PDF/Couturier_etal_2026.pdf",
+      "access": "Full 14-page PDF read directly via Ghostscript txtwrite",
+      "role": "settled item 3 (long-term fragmentation & MMR losses favoring M_d >= ~2 M_L)"
+    }
+  ]
+}

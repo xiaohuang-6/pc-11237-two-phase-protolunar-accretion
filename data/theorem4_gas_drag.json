@@ -1,0 +1,433 @@
+{
+  "schema": "pc-theorem/1",
+  "problem": "PC-011237",
+  "theorem": "T4_gas_drag_inspiral_barrier_and_survival_window",
+  "dps": 80,
+  "symbolic_checks": [
+    {
+      "id": "T4_peak_drift_at_tau_f_eq_1",
+      "residual": "0"
+    },
+    {
+      "id": "T4_nak24_eq5_stopping_time",
+      "residual": "0"
+    },
+    {
+      "id": "T4_R_p_at_tau_f_eq_1",
+      "residual": "0"
+    },
+    {
+      "id": "T4_large_body_drift_timescale",
+      "residual": "0"
+    },
+    {
+      "id": "T4_critical_clump_survival_radius",
+      "residual": "0"
+    },
+    {
+      "id": "T4_critical_gas_density",
+      "residual": "0"
+    },
+    {
+      "id": "T4_exact_growth_cooling_effective_time",
+      "residual": "0"
+    },
+    {
+      "id": "T4_exact_keplerian_inspiral_trajectory",
+      "residual": "0"
+    }
+  ],
+  "numerical": {
+    "nakajima2024_audit": {
+      "v_K_cm_s": {
+        "mid": "456672.05840052132792",
+        "rad": "1.369e-75",
+        "float": 456672.05840052135
+      },
+      "H_km": {
+        "mid": "5024.38090926952230",
+        "rad": "4.828e-77",
+        "float": 5024.380909269522
+      },
+      "R_tau1_km_printed_1.8": {
+        "mid": "1.6819440000000000000",
+        "rad": "1.745e-80",
+        "float": 1.681944
+      },
+      "t_drift_tau1_days_printed_1.21": {
+        "mid": "1.2110182444300233693",
+        "rad": "1.027e-80",
+        "float": 1.2110182444300233
+      },
+      "t_cool_yr_printed_10": {
+        "mid": "9.5421895844885428380",
+        "rad": "1.197e-79",
+        "float": 9.542189584488543
+      },
+      "t_settle_2km_days_printed_0.22": {
+        "mid": "0.22776044043452130881",
+        "rad": "5.876e-81",
+        "float": 0.22776044043452132
+      },
+      "t_settle_2km_naive_H_over_v_days": {
+        "mid": "0.11388022021726065441",
+        "rad": "2.938e-81",
+        "float": 0.11388022021726066
+      },
+      "Re_at_tau1": {
+        "mid": "82170294830.5599534",
+        "rad": "3.572e-69",
+        "float": 82170294830.55995
+      },
+      "mfp_cm": {
+        "mid": "3.11460503295930994e-7",
+        "rad": "6.616e-87",
+        "float": 3.11460503295931e-07
+      }
+    },
+    "canup2021_1km_check": {
+      "tau_gd_literal_CD1_hr": {
+        "mid": "32.73883767646817",
+        "rad": "7.570e-79",
+        "float": 32.738837676468165
+      },
+      "tau_gd_literal_CD044_hr": {
+        "mid": "74.40644926470038",
+        "rad": "1.895e-78",
+        "float": 74.40644926470038
+      },
+      "t_drift_1km_hr_printed_10": {
+        "mid": "32.73883767646817",
+        "rad": "7.570e-79",
+        "float": 32.738837676468165
+      }
+    },
+    "clump_drift_table": [
+      {
+        "R_p_km": 1.8,
+        "tau_f": {
+          "mid": "1.07019020847305261",
+          "rad": "1.549e-80",
+          "float": 1.0701902084730526
+        },
+        "t_drift_days": {
+          "mid": "1.21380573098828823",
+          "rad": "3.248e-80",
+          "float": 1.2138057309882881
+        },
+        "t_drift_yr": {
+          "mid": "0.00332321897601174054",
+          "rad": "9.305e-83",
+          "float": 0.0033232189760117404
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.0003482658719560395,
+        "f_v_crit_vs_100yr": 3.3232189760117406e-05
+      },
+      {
+        "R_p_km": 10.0,
+        "tau_f": {
+          "mid": "5.94550115818362561",
+          "rad": "6.971e-80",
+          "float": 5.9455011581836255
+        },
+        "t_drift_days": {
+          "mid": "3.70189843092558304",
+          "rad": "8.508e-80",
+          "float": 3.701898430925583
+        },
+        "t_drift_yr": {
+          "mid": "0.0101352455329926983",
+          "rad": "2.494e-82",
+          "float": 0.010135245532992698
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.0010621509291188478,
+        "f_v_crit_vs_100yr": 0.00010135245532992699
+      },
+      {
+        "R_p_km": 50.0,
+        "tau_f": {
+          "mid": "29.7275057909181281",
+          "rad": "3.598e-79",
+          "float": 29.727505790918126
+        },
+        "t_drift_days": {
+          "mid": "18.0206445858016085",
+          "rad": "4.185e-79",
+          "float": 18.02064458580161
+        },
+        "t_drift_yr": {
+          "mid": "0.0493378359638647735",
+          "rad": "1.212e-81",
+          "float": 0.049337835963864776
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.005170494206493934,
+        "f_v_crit_vs_100yr": 0.0004933783596386477
+      },
+      {
+        "R_p_km": 100.0,
+        "tau_f": {
+          "mid": "59.4550115818362561",
+          "rad": "7.196e-79",
+          "float": 59.45501158183625
+        },
+        "t_drift_days": {
+          "mid": "36.0107361985515729",
+          "rad": "8.364e-79",
+          "float": 36.01073619855157
+        },
+        "t_drift_yr": {
+          "mid": "0.0985920224464108771",
+          "rad": "2.422e-81",
+          "float": 0.09859202244641088
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.0103322221355441,
+        "f_v_crit_vs_100yr": 0.0009859202244641087
+      },
+      {
+        "R_p_km": 250.0,
+        "tau_f": {
+          "mid": "148.637528954590640",
+          "rad": "1.848e-78",
+          "float": 148.63752895459064
+        },
+        "t_drift_days": {
+          "mid": "90.0054534152427812",
+          "rad": "2.191e-78",
+          "float": 90.00545341524278
+        },
+        "t_drift_yr": {
+          "mid": "0.246421501479104124",
+          "rad": "6.262e-81",
+          "float": 0.24642150147910413
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.02582441894464961,
+        "f_v_crit_vs_100yr": 0.0024642150147910413
+      },
+      {
+        "R_p_km": 500.0,
+        "tau_f": {
+          "mid": "297.275057909181281",
+          "rad": "3.695e-78",
+          "float": 297.27505790918127
+        },
+        "t_drift_days": {
+          "mid": "180.004796235875234",
+          "rad": "4.382e-78",
+          "float": 180.00479623587523
+        },
+        "t_drift_yr": {
+          "mid": "0.492826273061944514",
+          "rad": "1.252e-80",
+          "float": 0.4928262730619445
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.051647084633810465,
+        "f_v_crit_vs_100yr": 0.004928262730619445
+      },
+      {
+        "R_p_km": 1000.0,
+        "tau_f": {
+          "mid": "594.550115818362561",
+          "rad": "7.391e-78",
+          "float": 594.5501158183625
+        },
+        "t_drift_days": {
+          "mid": "360.006537174445303",
+          "rad": "8.763e-78",
+          "float": 360.0065371744453
+        },
+        "t_drift_yr": {
+          "mid": "0.985644181175757160",
+          "rad": "2.505e-80",
+          "float": 0.9856441811757571
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.10329329263987656,
+        "f_v_crit_vs_100yr": 0.009856441811757571
+      },
+      {
+        "R_p_km": 1737.4,
+        "tau_f": {
+          "mid": "1032.97137122282311",
+          "rad": "1.554e-77",
+          "float": 1032.971371222823
+        },
+        "t_drift_days": {
+          "mid": "625.474174444269753",
+          "rad": "1.674e-77",
+          "float": 625.4741744442698
+        },
+        "t_drift_yr": {
+          "mid": "1.71245496083304518",
+          "rad": "4.794e-80",
+          "float": 1.7124549608330453
+        },
+        "survives_10yr_full_vapor": false,
+        "survives_100yr_full_vapor": false,
+        "f_v_crit_vs_tcool_nak": 0.17946142713583824,
+        "f_v_crit_vs_100yr": 0.01712454960833045
+      }
+    ],
+    "survival_boundaries": [
+      {
+        "f_v0": 0.01,
+        "rho_g_g_cm3": 0.0004,
+        "t_cool_fv_yr": 0.09542189584488543,
+        "R_crit_no_growth_km": {
+          "mid": "4.993841599582880",
+          "rad": "3.788e-79",
+          "float": 4.99384159958288
+        },
+        "R_crit_td_1day_km": {
+          "mid": "0.3957832978253753",
+          "rad": "2.606e-80",
+          "float": 0.3957832978253753
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "4.839897533469983",
+          "rad": "3.871e-79",
+          "float": 4.839897533469983
+        },
+        "clump_100km_survives_no_growth": true
+      },
+      {
+        "f_v0": 0.05,
+        "rho_g_g_cm3": 0.002,
+        "t_cool_fv_yr": 0.47710947922442715,
+        "R_crit_no_growth_km": {
+          "mid": "124.8460399895720",
+          "rad": "9.581e-78",
+          "float": 124.846039989572
+        },
+        "R_crit_td_1day_km": {
+          "mid": "2.112880328833089",
+          "rad": "1.411e-79",
+          "float": 2.1128803288330893
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "107.7153659401766",
+          "rad": "8.508e-78",
+          "float": 107.71536594017658
+        },
+        "clump_100km_survives_no_growth": false
+      },
+      {
+        "f_v0": 0.1,
+        "rho_g_g_cm3": 0.004,
+        "t_cool_fv_yr": 0.9542189584488543,
+        "R_crit_no_growth_km": {
+          "mid": "499.3841599582880",
+          "rad": "3.832e-77",
+          "float": 499.384159958288
+        },
+        "R_crit_td_1day_km": {
+          "mid": "4.261823972276415",
+          "rad": "2.838e-79",
+          "float": 4.2618239722764155
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "378.8744365492986",
+          "rad": "2.948e-77",
+          "float": 378.8744365492986
+        },
+        "clump_100km_survives_no_growth": false
+      },
+      {
+        "f_v0": 0.2,
+        "rho_g_g_cm3": 0.008,
+        "t_cool_fv_yr": 1.9084379168977086,
+        "R_crit_no_growth_km": {
+          "mid": "1997.536639833152",
+          "rad": "1.533e-76",
+          "float": 1997.536639833152
+        },
+        "R_crit_td_1day_km": {
+          "mid": "8.560174892631583",
+          "rad": "5.694e-79",
+          "float": 8.560174892631583
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "1220.879233058932",
+          "rad": "9.203e-77",
+          "float": 1220.879233058932
+        },
+        "clump_100km_survives_no_growth": false
+      },
+      {
+        "f_v0": 0.5,
+        "rho_g_g_cm3": 0.02,
+        "t_cool_fv_yr": 4.771094792244272,
+        "R_crit_no_growth_km": {
+          "mid": "12484.60399895720",
+          "rad": "8.962e-76",
+          "float": 12484.6039989572
+        },
+        "R_crit_td_1day_km": {
+          "mid": "21.45560429731873",
+          "rad": "1.356e-78",
+          "float": 21.455604297318732
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "4819.631338720942",
+          "rad": "3.251e-76",
+          "float": 4819.631338720942
+        },
+        "clump_100km_survives_no_growth": false
+      },
+      {
+        "f_v0": 0.85,
+        "rho_g_g_cm3": 0.034,
+        "t_cool_fv_yr": 8.110861146815262,
+        "R_crit_no_growth_km": {
+          "mid": "36080.50555698631",
+          "rad": "2.751e-75",
+          "float": 36080.50555698631
+        },
+        "R_crit_td_1day_km": {
+          "mid": "36.50035657979716",
+          "rad": "2.393e-78",
+          "float": 36.500356579797156
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "9741.955663084180",
+          "rad": "6.629e-76",
+          "float": 9741.95566308418
+        },
+        "clump_100km_survives_no_growth": false
+      },
+      {
+        "f_v0": 1.0,
+        "rho_g_g_cm3": 0.04,
+        "t_cool_fv_yr": 9.542189584488543,
+        "R_crit_no_growth_km": {
+          "mid": "49938.41599582880",
+          "rad": "3.585e-75",
+          "float": 49938.4159958288
+        },
+        "R_crit_td_1day_km": {
+          "mid": "42.94811315810274",
+          "rad": "2.714e-78",
+          "float": 42.94811315810274
+        },
+        "R_crit_td_1yr_km": {
+          "mid": "11944.90379676363",
+          "rad": "7.826e-76",
+          "float": 11944.903796763627
+        },
+        "clump_100km_survives_no_growth": false
+      }
+    ]
+  }
+}
