@@ -7,7 +7,7 @@
 
 ## 1. Theorem 1 — Conservation Ceilings, Appendix A ODE, and Lindblad Coefficients
 
-Script: `src/prove_theorem_1.py` · Output: `data/theorem1_bounds.json` (`SymPy 1.14.0`, `mpmath 1.4.1`, `python-flint 0.9.0`, `80` dps; `7/7` exact symbolic checks with residual `0`).
+Script: `src/prove_theorem_1.py` · Output: `data/theorem1_bounds.json` (`SymPy 1.14.0`, `mpmath 1.4.1`, `python-flint 0.9.0`, `80` dps; `8/8` exact symbolic checks with residual `0`).
 
 ### 1.1 Generalized Angular-Momentum Accretion Ceiling
 
@@ -29,7 +29,7 @@ SymPy verifies exact conservation identically (`residual = 0`) and $\partial\eta
 | Couturier+26 `500b073S` | 9.516 | 0.5828 | 1.1302 | 0.6637 | 2.2317 | 2.1435 | 2.8174 |
 | Couturier+26 `random` | 8.587 | 0.3675 | 0.9870 | 0.5796 | 1.8224 | 2.4544 | 3.1615 |
 
-**Primary-source finding (`PS03`):** Salmon & Canup (2012, `arXiv:1210.0932`, p. 28) Eq. (22) is exact, but Eq. (23) prints $\sqrt{2a_1/a_R}-1$ instead of $\sqrt{2a_1/R_\oplus}-1$ (which would evaluate to `0.721`), while Eq. (24) prints `-2.3 M_inf / M_d` (consistent with omitting `-1` from exact Eq. (22), giving `2.363363`), versus the exact conservation value **`1.692213`** (`35.9%` relative error vs exact). This propagated into the dashed cyan line of LPSC 2025 #2825 Fig. 1 (`0.127` vs exact `0.157` at $\ell_0 = 0.80, f_{\rm esc} = 0.05$).
+**Primary-source finding (`PS03`, diagnosis corrected in rev-1):** Salmon & Canup (2012, `arXiv:1210.0932`, p. 28) Eq. (22) is exact: solving it for $M_1/M_d$ yields the third-term coefficient $(\sqrt{2a_1/a_R} - \sqrt{R_\oplus/a_R})/(\sqrt{a_1/a_R} - \sqrt{R_\oplus/a_R}) = (\sqrt{2a_1/R_\oplus}-1)/(\sqrt{a_1/R_\oplus}-1)$. In Eq. (23), Salmon & Canup (2012) print $(\sqrt{2a_1/a_R}-1)/(\sqrt{a_1/a_R}-1)$, replacing $\sqrt{R_\oplus/a_R}$ with $1$ in both numerator and denominator of the third term (whereas the first two terms are properly multiplied through by $\sqrt{a_R/R_\oplus}$). Evaluated literally at $X_M = a_1/a_R = 2.15$, printed Eq. (23) gives $(\sqrt{4.3}-1)/(\sqrt{2.15}-1) = 2.302535$, matching the `2.3` in Eq. (24) to `0.11%` (verified symbolically by `T1_sc12_eq23_erratum_diagnosis`, residual `0`). The coefficient does **not** arise from dropping `-1` from Eq. (22) (which gives `2.363363`). The exact conservation value stands at **`1.692213`** for $a_1/R_\oplus = 6.2$ (**`1.690910`** for $a_1 = 2.15 a_R, a_R = 2.9 R_\oplus$; printed `2.3` is `35.9%` high vs exact), and propagates into the dashed cyan curve of LPSC 2025 `#2825` Fig. 1 (`0.127` vs exact `0.157` at $\ell_0 = 0.80, f_{\rm esc} = 0.05$).
 
 ### 1.2 Uniform-$\Sigma$ Inner-Disk ODE (Ward & Canup 2000; SC12 Appendix A)
 
@@ -56,9 +56,9 @@ retaining the `8/9` prefactor omitted in SC12 Eq. (5). At $r_d = a_R, T_p = 2000
 $$\frac{du}{d\tau} = 1 - u^3, \qquad \tau = \frac{F_{\rm cool}}{l_v \sigma_l^*}\,t.$$
 
 1. **Global asymptotic stability:** $V(u) = \frac{1}{2}(u - 1)^2$ satisfies $\dot{V} = -(u-1)^2(u^2+u+1) < 0$ for all $u > 0, u \neq 1$, with exact linear relaxation rate $\lambda = -6\sigma_{\rm SB}T_p^4/(l_v \sigma_l^*)$ ($\tau_{\rm eq} = 1.938\text{ yr}$ at $2000\text{ K}, l_v = 2\times 10^{11}\text{ erg g}^{-1}$). The closed-form antiderivative is verified on both $(0,1)$ and $(1,\infty)$ (`residual = 0`); dimensionless relaxation takes `1.8167` ($u: 0.2 \to 0.99$) and `1.2874` ($u: 2.0 \to 1.01$).
-2. **Viscous-couple parity vs. resonant-torque suppression:** On the two-phase plateau ($\sigma_l = \sigma_l^* < \sigma$):
+2. **Local viscous-couple parity vs. resonant-torque suppression (uniform plateau):** On the spatially uniform equilibrium plateau $\sigma_l = \sigma_l^* < \sigma$:
    $$\frac{\sigma_l^* \nu_{\rm WC}(\sigma_l^*)}{\sigma \nu_{\rm TS}(\sigma)} = 1, \qquad \frac{\nu_{\rm WC}(\sigma_l^*)}{\nu_{\rm TS}(\sigma)} = \frac{\sigma}{\sigma_l^*}, \qquad \frac{\Gamma_{\rm strat}}{\Gamma_{\rm mix}} = \frac{\sigma_l^*}{\sigma}.$$
-   At $M_d = 2.0 M_L, T_p = 2000\text{ K}$, $\Gamma_{\rm strat}/\Gamma_{\rm mix} = 0.1071$ (`9.337x` viscosity boost): stratification weakens Lindblad shepherding by nearly an order of magnitude while maintaining full radiation-limited viscous mass transport.
+   At $M_d = 2.0 M_L, T_p = 2000\text{ K}$, $\Gamma_{\rm strat}/\Gamma_{\rm mix} = 0.1071$ (`9.337x` viscosity boost). Note that this is a *local algebraic identity* at $\sigma_l = \sigma_l^*$; in the full dynamic solver (Section 5), unclipped Lindblad torques exceed $G_{\rm visc}$ by $10^2\text{–}10^4\times$ at the plateau density and carve a deep melt-layer gap ($\sigma_l \ll \sigma_l^*$) in the resonant zone while the interior remains near $\sigma_l^*$.
 
 ---
 
@@ -89,49 +89,76 @@ At Nakajima et al. (2024) benchmark parameters ($r = 3 R_\oplus, \rho_{g,0} = 40
 
 ---
 
-## 5. Theorem 5 — Zero-Dependency ISO C++17 Two-Phase Continuum Solver
+## 5. Theorem 5 — Zero-Dependency ISO C++17 Two-Phase Continuum Solver (`pc-cpp-disk/2`)
 
 Source: `src/disk_solver.cpp` (`-std=c++17 -O2 -Wall -Wextra -Wpedantic -Werror`) · Analysis: `src/prove_theorem_5.py` · Outputs: `data/disk_solver_results.json`, `data/theorem5_synthesis.json`.
 
-### 5.1 Numerical Verification (`240` runs)
+### 5.1 Numerical Scheme & Convergence (`286` runs)
 
-- **Conservation:** `max |Delta M|/M_0 = 1.460e-14`, `max |Delta L|/L_0 = 1.877e-14`.
-- **Goldreich–Tremaine cross-check:** `max rel err = 2.101e-14` vs 80-dps `mpmath` across $m = 2,\dots,12$.
-- **Exact $O(\Delta x^2)$ grid convergence** (`N = 32, 64, 128, 256`, smooth const-$\nu$ benchmark):
-  `0.49809050`, `0.49809098` ($\Delta = 4.74\times 10^{-7}$), `0.49809110` ($\Delta = 1.18\times 10^{-7}$, ratio `4.01x`), `0.49809113` ($\Delta = 2.96\times 10^{-8}$, ratio `4.00x`).
-  By contrast, the legacy `solve.cpp` stencil shifts $\eta$ from `0.2156` (`N=32`) to `0.1700` (`N=64`) to `0.1355` (`N=128`, `0.0801` / `37%` non-convergence!) with `4.8%`–`6.2%` angular-momentum error.
-- **Martingale theorem:** Constant-$\nu$ tests (`x0 = 1.25, 1.35, 1.52, 1.62`) match $(x_{\rm mean}-1)/(x_R-1)$ to **`2.16e-15`–`3.28e-15`** (note: `rem_frac` in `const_nu` includes parked `M_sat_in`). Strongly nonlinear Ward–Cameron tests ($\nu \propto \Sigma^2$, `x0 = 1.35, 1.52`) agree within `0.0141` (`< rem_frac = 0.0282`) and `0.0116` (`< rem_frac = 0.0235`).
-- **Ceiling compliance:** `max_am_ceiling_excess = -0.001225 < 0` across all physical runs.
+Revision-1 fixes three bugs identified in review:
+1. **Unclipped implicit Goldreich–Tremaine torque (replacing the `0.25 * mass_avail` limiter):** Viscous Lynden-Bell & Pringle diffusion and inward Lindblad resonant torque advection are coupled in a single strictly column-diagonally-dominant **M-matrix Backward-Euler tridiagonal Thomas solver** with **zero torque limiter** (`torque_limiter_present = false`, `torque_clip_count = 0` across all `286` runs). Resonances are deposited with a fixed physical Gaussian half-width `smooth_w = 0.04` in $x = \sqrt{r/R_\oplus}$ ($\Delta r / r \approx 0.05$, comparable to $H/r$ and $\mu_M^{1/2}$), with `smooth_w` ablation across `0.00, 0.02, 0.04, 0.06`. Viscosity in `mix` is continuous across $\sigma^*$ and vanishes continuously at $\sigma = 0$. Each step solves coupled diffusion, unclipped torque, and local phase exchange via damped Picard iteration (`max_picard = 25`, `tol = 1e-7`), with adaptive stepping (`0.005 yr` for $t < 15\text{ yr}$, `0.02 yr` for $15\text{–}60\text{ yr}$, `0.05 yr` for $t \ge 60\text{ yr}$) and exact analytic `erf`-integrated initial cell masses.
+2. **Exact provenance tracking for `f_inner`:** Passive inner-origin tracers (`Ml_in`, `Mv_in`) are propagated identically through the converged linear M-matrix operator, and outer-zone vapor is split strictly into `M_vout_in` (inner-origin vapor exiting across $a_R$) and `M_vout_out` (vapor born outside $a_R$ or from gas-drag-recycled outer-origin clumps). Outer-zone condensation splits proportionally, enforcing `0 <= f_inner <= min(M_init_in_frac, M_roche_orig_in_frac) / eta` (`max_f_inner_provenance_excess = -7.99e-4 < 0` across all `276` physical runs).
+3. **Convergence checks:**
+   - **Conservation:** `max |Delta M|/M_0 = 8.868e-14`, `max |Delta L|/L_0 = 7.649e-14`.
+   - **Goldreich–Tremaine cross-check:** `max rel err = 2.101e-14` vs 80-dps `mpmath` across $m = 2,\dots,12$.
+   - **Smooth const-$\nu$ $O(\Delta x^2)$ convergence** (`N = 32, 64, 128, 256`): `0.49809151`, `0.49809123` ($\Delta = 2.79\times 10^{-7}$), `0.49809116` ($\Delta = 6.97\times 10^{-8}$, ratio `3.995x`), `0.49809114` ($\Delta = 1.74\times 10^{-8}$, ratio `3.999x`), vs legacy `solve.cpp` swinging $\eta$ from `0.2156 -> 0.1700 -> 0.1355` with `4.8%`–`6.2%` AM error.
+   - **Martingale theorem:** Constant-$\nu$ (`x0 = 1.25, 1.35, 1.52, 1.62`) matches $(x_{\rm mean}-1)/(x_R-1)$ to `5.55e-16`–`3.89e-15`; nonlinear Ward–Cameron (`x0 = 1.35, 1.52`) agrees to `0.00265` (with inner-disk residual `~0.0055`, parked `M_sat_in` included in `rem_frac = 0.5007 / 0.7315`).
+   - **Full-model grid convergence (`N = 32, 64, 128, 256, 512`, `M_d = 2.0 M_L`):**
 
-### 5.2 Paired Well-Mixed vs. Stratified Sweep (`100` pairs, $N=64$)
+| Case | $N=32$ | $N=64$ | $N=128$ | $N=256$ | $N=512$ | Span $N=128\text{–}512$ |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mix` (`x0=1.69, fv=0.50`) | 0.556681 | 0.556663 | 0.556613 | 0.556583 | 0.556557 | `5.67e-5` |
+| `strat` (`x0=1.69, fv=0.50`) | 0.726822 | 0.726216 | 0.725849 | 0.725680 | 0.725607 | `2.42e-4` |
+| `strat - mix` (`x0=1.69, fv=0.50`) | `+0.17014` | `+0.16955` | `+0.16924` | `+0.16910` | `+0.16905` | `1.85e-4` |
+| `mix` (`x0=1.52, fv=0.85`) | 0.418195 | 0.418171 | 0.418138 | 0.418105 | 0.418057 | `8.08e-5` |
+| `strat` (`x0=1.52, fv=0.85`) | 0.594305 | 0.594192 | 0.594202 | 0.594151 | 0.594125 | `7.78e-5` |
+| `strat - mix` (`x0=1.52, fv=0.85`) | `+0.17611` | `+0.17602` | `+0.17606` | `+0.17605` | `+0.17607` | `2.26e-5` |
 
-- **Stratified beats well-mixed in `95/100` pairs** (`mean delta eta = +0.0108`, `max = +0.0388`, `min = -0.00075`), and reaches $1.0\,M_L$ in `68/100` pairs (`28/60` canonical pairs with $M_d \le 2.0\,M_L$).
-- Representative $M_d = 2.0\,M_L$ slice (`mix / strat`):
+   - **Full-model timestep convergence (`N = 128`, `x0=1.69, fv=0.50, Md=2.0`):**
 
-| $x_0$ | $\ell_0$ | $f_{v,0}$ | $\eta$ (`mix`/`strat`) | $f_{\rm inner}$ (`mix`/`strat`) | $a_M/a_R$ (`mix`/`strat`) | $t_{95}$ [yr] (`mix`/`strat`) | $M_{d,\min}$ [$M_L$] |
-| ---: | ---: | ---: | :---: | :---: | :---: | :---: | :---: |
-| 1.35 | 0.793 | 0.00 | 0.4118 / 0.4342 | 0.967 / 0.969 | 1.08 / 1.04 | 186.0 / 48.2 | 2.5 / 2.5 |
-| 1.35 | 0.793 | 0.85 | 0.4127 / 0.4373 | 0.995 / 0.995 | 1.08 / 1.03 | 176.2 / 59.0 | 2.5 / 2.5 |
-| 1.52 | 0.893 | 0.20 | 0.6151 / 0.6443 | 0.842 / 0.851 | 1.07 / 1.03 | 135.2 / 55.2 | 2.0 / 2.0 |
-| 1.52 | 0.893 | 0.85 | 0.6174 / 0.6451 | 0.970 / 0.972 | 1.06 / 1.02 | 130.2 / 73.2 | 2.0 / 2.0 |
-| 1.69 | 0.992 | 0.20 | 0.8090 / 0.8200 | 0.562 / 0.569 | 1.08 / 1.07 | 73.0 / 41.2 | 1.5 / 1.5 |
-| 1.69 | 0.992 | 0.85 | 0.8134 / 0.8200 | 0.919 / 0.921 | 1.07 / 1.06 | 72.2 / 63.2 | 1.5 / 1.5 |
-| 1.86 | 1.092 | 0.20 | 0.9216 / 0.9225 | 0.316 / 0.316 | 1.18 / 1.18 | 3.8 / 3.8 | 1.5 / 1.5 |
-| 1.98 | 1.163 | 0.00 | 0.9451 / 0.9451 | 0.033 / 0.033 | 1.31 / 1.31 | 0.5 / 0.5 | 1.5 / 1.5 |
+| Mode | `dt_scale=4.00` | `2.00` | `1.00` | `0.50` | `0.25` | Diff `1.00 -> 0.25` |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mix` $\eta$ (`dl_t`) | 0.556238 (`0.22026`) | 0.556574 (`0.21999`) | 0.556613 (`0.21991`) | 0.556378 (`0.21991`) | 0.556213 (`0.21991`) | `4.00e-4` |
+| `strat` $\eta$ (`dl_t`) | 0.717634 (`0.10199`) | 0.724270 (`0.09708`) | 0.725849 (`0.09554`) | 0.726961 (`0.09472`) | 0.727810 (`0.09400`) | `1.96e-3` |
 
-- **Key ablations:**
-  - *Lindblad torque* (`Md=2.0, x0=1.69, fv=0.50`): turning torque ON drops `mix` $\eta$ by `-0.0399` (`0.8509 -> 0.8110`, $t_{95}: 23.2 \to 66.0\text{ yr}$) vs `strat` `-0.0322` (`0.8521 -> 0.8199`, $t_{95}: 13.8 \to 56.0\text{ yr}$), dynamically confirming Theorem 2.
-  - *Gas drag* (`Md=2.0, x0=1.52, fv=0.85`): `10 km` clumps lose `0.292 M_L` (`strat`) / `0.144 M_L` (`mix`) back across $a_R$, whereas `100 km` lose `0.029 / 0.014 M_L`.
-  - *Vapor viscosity* (`strat`, `alpha_v = 0`): `57.6%` of mass remains stranded in the vapor reservoir at `300 yr` ($\eta = 0.3458, M_M = 0.6915\,M_L$), versus `3.3%` remaining at `alpha_v = 1e-3`.
-  - *Radial extent* (`Md=1.8, x0=1.69, fv=0.20`): `extended` ($\sigma_x=0.28$) finishes faster (`47.0 yr` vs `108.8 yr` `compact` in `strat`) while shifting $a_M/a_R$ outward (`1.04 -> 1.13`), lowering $\eta$ from `0.8370 -> 0.7757` consistent with Theorem 1.
+   - *(Note on cell-wise Picard residual: `max_picard_rel_err` reaches `O(1)`–`10` on isolated near-empty gap cells normalized by `1e-12 * M0`; as the `N`- and `dt`-refinement tables prove, global observables $\eta, f_{\rm inner}, a_M/a_R, \Delta\ell_{\rm tide}$ are converged to $10^{-4}\text{–}10^{-3}$.)*
 
-### 5.3 Honest Upper-Envelope Limitation
+### 5.2 Paired Well-Mixed vs. Stratified Sweep (`100` pairs, $N = 128$)
 
-Because the 1D outer reservoir lacks multi-body gravitational scattering, tidal evolution, and high-order MMR ejections, $a_M/a_R$ remains in `1.02`–`1.31` rather than expanding to `~2.15` (Salmon & Canup 2012) or `7.66`–`9.52 R_E` (Couturier et al. 2026 Table 3). Consequently, our absolute $\eta$ values act as a **conservative dynamical upper envelope** (and $M_{d,\min}$ as a lower bound); Theorem 1 quantifies the shift directly ($\Delta\eta \approx -0.3$ to $-0.4$ when $a_M/a_R$ moves from `1.07` to `2.15`).
+Within this fixed-$f_{\rm esc}$ (`0.05`), $\alpha_v = 10^{-4}$, 1D continuum closure, `stratified` exceeds `well-mixed` in **`97/100`** pairs (`mean delta eta = +0.0696`, `max = +0.2191`; the 3 non-positive cases are exact vapor-free ties at $x_0 = 1.98, f_{v,0} = 0$ with `min = -4.56e-9`), reaching $1.0\,M_L$ in `52/100` (`mix`) and `63/100` (`strat`) pairs (`20/60` `mix`, `26/60` `strat` for canonical $M_d \le 2.0\,M_L$).
+
+Representative $M_d = 2.0\,M_L$ slice (`mix / strat`, with corrected origin-tracked `f_inner` and total Roche-crossed fraction `M_roche`):
+
+| $x_0$ | $\ell_0$ | $f_{v,0}$ | $\eta$ (`mix`/`strat`) | $f_{\rm inner}$ (`mix`/`strat`) | `M_roche` (`mix`/`strat`) | $a_M/a_R$ (`mix`/`strat`) | $t_{95}$ [yr] (`mix`/`strat`) | $M_{d,\min}$ [$M_L$] |
+| ---: | ---: | ---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1.35 | 0.793 | 0.00 | 0.2853 / 0.3070 | 0.9522 / 0.9566 | 0.2851 / 0.3078 | 1.588 / 1.480 | 35.3 / 4.0 | `>3` / `3.0` |
+| 1.35 | 0.793 | 0.85 | 0.2855 / 0.3937 | 0.9528 / 0.9662 | 0.2855 / 0.4037 | 1.588 / 1.142 | 35.2 / 7.1 | `>3` / `2.5` |
+| 1.52 | 0.893 | 0.20 | 0.4179 / 0.5040 | 0.7099 / 0.7613 | 0.3123 / 0.4047 | 1.588 / 1.304 | 29.7 / 3.4 | `2.5` / `2.0` |
+| 1.52 | 0.893 | 0.85 | 0.4181 / 0.5942 | 0.7116 / 0.7999 | 0.3148 / 0.5089 | 1.588 / 1.107 | 29.6 / 10.5 | `2.5` / `2.0` |
+| 1.69 | 0.992 | 0.20 | 0.5567 / 0.6966 | 0.2010 / 0.3650 | 0.1199 / 0.2694 | 1.588 / 1.251 | 22.4 / 3.3 | `2.0` / `1.5` |
+| 1.69 | 0.992 | 0.50 | 0.5566 / 0.7258 | 0.2032 / 0.3963 | 0.1235 / 0.3079 | 1.588 / 1.199 | 22.4 / 7.8 | `2.0` / `1.5` |
+| 1.86 | 1.092 | 0.20 | 0.8286 / 0.8632 | 0.0465 / 0.0852 | 0.0417 / 0.0789 | 1.313 / 1.259 | 5.2 / 3.3 | `1.5` / `1.5` |
+| 1.98 | 1.163 | 0.00 | 0.9287 / 0.9287 | 0.0180 / 0.0180 | 0.0176 / 0.0176 | 1.330 / 1.330 | 0.5 / 0.5 | `1.5` / `1.5` |
+| 1.98 | 1.163 | 0.85 | 0.9229 / 0.9316 | **0.0222 / 0.0289** | 0.0423 / 0.0520 | 1.338 / 1.325 | 14.9 / 15.0 | `1.5` / `1.5` |
+
+*(For `M_d = 2.0, x0 = 1.98, f_v0 = 0.85`, the previous buggy `f_inner = 0.861` is completely eliminated: only `0.0417` of the disk starts inside $a_R$, `0.0222 / 0.0292` of initial-inner-origin mass crosses $a_R$, and gas drag recycles `0.061 / 0.062 M_L` of outer-origin mass back inside $a_R$, keeping strict `f_inner = 0.0222 / 0.0289` below `f_inner_upper_bound = 0.0240 / 0.0314`.)*
+
+- **Key ablations ($N = 128$):**
+  - *Goldreich–Tremaine torque scaling* (`Md=2.0, x0=1.69, fv=0.50`): `torque_scale = 0.0, 0.01, 0.1, 1.0, 10.0, 100.0` shifts `mix` monotonically across `0.8540 -> 0.5954 -> 0.5583 -> 0.5566 -> 0.5553 -> 0.5541` (`-0.2973` turning torque ON; `a_M/a_R: 1.0336 -> 1.5875`, right at the `2:1` ILR cutoff $2^{2/3} = 1.5874$; `dl_tide_frac = 0.2199`), and `strat` monotonically across `0.8538 -> 0.7490 -> 0.7367 -> 0.7258 -> 0.7181 -> 0.7003` (`-0.1280` turning torque ON; `a_M/a_R: 1.0342 -> 1.1988`; `dl_tide_frac = 0.0955`).
+  - *Resonance kernel width* (`smooth_w = 0.00, 0.02, 0.04, 0.06`): `mix = 0.5583 -> 0.5573 -> 0.5566 -> 0.5561` (`span = 0.00225`); `strat = 0.7377 -> 0.7263 -> 0.7258 -> 0.7260` (smoothed widths agree to `0.00041`).
+  - *Vapor viscosity* (`strat`, `Md=2.0, x0=1.52, fv=0.85`): `alpha_v = 0` **collapses `strat` back onto `mix`** (`eta = 0.4174, a_M/a_R = 1.5876, t_95 = 75.85 yr`, vs `mix 0.4181`), and similarly at `x0=1.69, fv=0.50` (`0.5590` vs `mix 0.5566`); `alpha_v = 1e-5 -> 0.4843`, `1e-4 -> 0.5942`, `1e-3 -> 0.6135`.
+  - *Gas drag* (`Md=2.0, x0=1.52, fv=0.85`): `10 km` clumps recycle `0.2072 M_L` in `strat` (dropping $\eta$ from `0.6035 -> 0.5452` and raising `a_M/a_R` from `1.091 -> 1.202`) vs `0.0487 M_L` in `mix` (`0.4182 -> 0.4180`); `100 km` recycles `0.0226 / 0.0050 M_L`.
+  - *Escape fraction & AM ceiling check:* At `f_esc = 0`, both modes satisfy the exact Theorem 1 circular ceiling strictly (`mix_fesc_0.00`: `eta = 0.6007 < emax = 0.6023`; `strat_fesc_0.00`: `0.7668 < 0.7679`). With finite `f_esc`, comparing against the *final-orbit* $\chi = 1$ formula yields `max_am_ceiling_excess = +0.0163` (`mix_fesc_0.15`) solely because escaping parcels leave *earlier* when $a_M(t) < a_{M,\rm final}$ (effective $\chi < 1$).
+
+### 5.3 Restated Claims & Comparison with Downey & Canup (2026)
+
+1. **Withdrawn earlier claims:** We explicitly **withdraw** (i) the previous rev-0 `95/100` (`mean +0.0108`) figure (obtained with the clipped `0.25 * mass_avail` limiter and unconverged $N = 64$ grid), and (ii) the phrase *"dynamically confirming Theorem 2"* (Theorem 2 is an exact algebraic identity at the uniform equilibrium plateau; in the full unclipped solver, Lindblad torques carve a deep melt-layer gap $\sigma_l \ll \sigma_l^*$ near resonances while the interior stays near $\sigma_l^*$).
+2. **Restated `upper-envelope` scope:** With unclipped torques, `mix` reaches the exact `2:1` ILR boundary ($a_M/a_R = 1.5875$ across `x0 = 1.35–1.69`, giving `eta = 0.418` at `l0 = 0.893`, close to SC12's `~0.35–0.42` and requiring `M_d_min = 2.5 M_L`), while still lacking N-body scattering, tidal recession, and high-order MMR/evection ejections that push $a_M$ to `~2.15 a_R` (SC12) or `7.66–9.52 R_E` (Couturier+26 Table 3). Our absolute $\eta$ values are therefore an **idealized 1D fixed-`f_esc` upper bound** relative to hybrid N-body runs that reach larger $a_M$ or higher $f_{\rm esc}$ (quantified directly by Theorem 1).
+3. **Explicit comparison with Downey & Canup (2026):** In our 1D fixed-$f_{\rm esc}$ closure with $\alpha_v = 10^{-4}$, stratification yields *higher* $\eta$ (`97/100`, mean `+0.0696`) because untorqued vapor bypasses the melt layer and keeps $a_M/a_R$ smaller (`1.08–1.48` vs `1.26–1.59` in `mix`). This **contrasts in sign** with **Downey & Canup (2026, *Icarus* `459`, `117208`)**, who report that stratification *lowers* the final Moon mass (full text/abstract behind Elsevier's HTTP `403` paywall was not bypassed, and no abstract appears in Crossref/Semantic Scholar/OpenAlex; comparison is against the reviewer's citation of their finding and the open 56th LPSC 2025 `#2825` abstract). Crucially, three mechanisms present in hybrid/3D physics naturally reverse or erase the 1D gain: (i) weaker melt-layer shepherding drives *earlier outward mass transfer* (LPSC 2025 `#2825`, confirmed here by smaller `dl_tide` and faster `t_95`), which in a coupled N-body outer disk can enhance scattering, ejections ($f_{\rm esc}$), or final $a_M$ and thereby *lower* $\eta$ via Theorem 1; (ii) setting $\alpha_v \to 0$ eliminates the untorqued vapor bypass completely, collapsing `strat` onto `mix` (`0.4174` vs `0.4181`); and (iii) aerodynamic gas drag on small clumps preferentially penalizes `strat` (`0.6035 -> 0.5452` at `10 km`, vs `0.4182 -> 0.4180` in `mix`).
 
 ---
 
 ## 6. Read-Only Legacy Archive Audit & Primary-Source Audit
 
 - **Legacy audit (`data/legacy_audit.json`, `raw_rows_redistributed = 0`):** Across `16,384` legacy rows (`4` tasks), `case 0` leaves `57.53%` unaccreted at arbitrary stop `t = 30`, `corr(eta, init) = +0.9986` (driven by cell-mass nonlinearity & autocatalytic capture), and at `x0 = 1.35` raising vapor fraction from `20%` to `85%` *increases* $\eta$ by `+0.007164 ± 0.000100` (`corr(eta, cooling) = +0.066`), reversing the physical sign.
-- **Primary-source audit (`data/primary_source_audit.json`):** `14` computed checks (`9` `MATCH`, `5` `FLAGGED_DISCREPANCY`) plus `12` `manual_reading_only` entries (including paywalled Downey & Canup 2026, `10.1016/j.icarus.2026.117208`, verified via Crossref metadata without bypassing ScienceDirect HTTP `403`).
+- **Primary-source audit (`data/primary_source_audit.json`):** `14` computed checks (`9` `MATCH`, `5` `FLAGGED_DISCREPANCY`, with corrected `PS03` SC12 Eq. (23)/(24) diagnosis) plus `12` `manual_reading_only` entries (including paywalled Downey & Canup 2026, `10.1016/j.icarus.2026.117208`, verified via Crossref metadata without bypassing ScienceDirect HTTP `403`).

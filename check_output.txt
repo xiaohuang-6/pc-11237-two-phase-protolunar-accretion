@@ -4,10 +4,10 @@ MANIFEST_OK=26/26
 [2/9] Compile zero-dependency ISO C++17 two-phase disk solver (-Werror)
 CPP17_COMPILE_OK
 [3/9] Replay C++17 disk solver & assert byte-identical output
-CPP17_DISK_OK runs=240 max_mass_err=1.460e-14 max_L_err=1.877e-14
+CPP17_DISK_OK runs=286 max_mass_err=8.868e-14 max_L_err=7.649e-14 torque_clips=0
 CPP17_REPLAY_BYTE_IDENTICAL=YES
 [4/9] Theorem 1 (conservation bounds, Appendix A, GT Laplace coeffs)
-T1_VERIFY_OK sym=7 regimes=9 gt_modes=11
+T1_VERIFY_OK sym=8 regimes=9 gt_modes=11
 [5/9] Theorem 2 (two-phase thermodynamics, stratified attractor)
 T2_VERIFY_OK sym=9 regimes=72
 [6/9] Theorem 3 (Lynden-Bell & Pringle PDE, Martingale, Bessel J_+-1/4)
@@ -15,10 +15,10 @@ T3_VERIFY_OK sym=6 bessel_modes=3
 [7/9] Theorem 4 (gas-drag inspiral barrier, Nakajima+24 checks)
 T4_VERIFY_OK sym=8 clumps=8
 [8/9] Theorem 5 + legacy audit + primary-source audit
-T5_VERIFY_OK runs=240 gt_err=2.10e-14 mart_err=1.41e-02
+T5_VERIFY_OK runs=286 clips=0 gt_err=2.10e-14 mart_err=2.65e-03 fin_ex=-7.99e-04
 LEGACY_AUDIT_OK rows=16384 c0_rem=0.57528 a0_deta=+0.007164 bugs=6
 PRIMARY_AUDIT_OK checked=14 flagged=5 manual_only=12
-[9/9] 26-test adversarial tamper & refusal suite
-TAMPER_TESTS_REJECTED=26/26
+[9/9] 30-test adversarial tamper & refusal suite
+TAMPER_TESTS_REJECTED=30/30
 PYC_COUNT=0
 VERIFY_ALL_PASS=YES

@@ -13,6 +13,10 @@
       "residual": "0"
     },
     {
+      "id": "T1_sc12_eq23_erratum_diagnosis",
+      "residual": "0"
+    },
+    {
       "id": "T1_affine_decomposition",
       "residual": "0"
     },
@@ -2032,7 +2036,9 @@
       "printed_c_esc": 2.3,
       "computed_c_esc_approx_inputs": 1.6922129883552393,
       "computed_c_esc_exact_inputs": 1.69090966192195,
-      "computed_no_minus1_test": 2.3633629728932677,
+      "computed_printed_eq23_third_term_XM_2.15": 2.3025351865855725,
+      "rel_diff_printed_eq23_vs_eq24_2.3": 0.0011022550372055322,
+      "disproved_no_minus1_hypothesis": 2.3633629728932677,
       "rel_err_c_esc_vs_printed": 0.35916697001333403
     }
   }

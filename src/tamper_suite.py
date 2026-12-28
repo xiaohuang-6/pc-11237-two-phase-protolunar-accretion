@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""24 adversarial mathematical, code, data, refusal, and manifest SHA-256 tamper tests.
+"""30 adversarial mathematical, code, data, refusal, and manifest SHA-256 tamper tests.
 
 Copies repo into a temp directory before mutating; never modifies repository files.
 Refuses python3 -O.
@@ -96,7 +96,13 @@ def main():
     expect_reject("T25_refuse_python_dash_O", lambda r: None, "python3 -O -B src/build_manifest.py --verify")
     expect_reject("T26_refuse_PYTHONOPTIMIZE", lambda r: None, "python3 -B src/prove_theorem_1.py --verify", env=env_opt)
 
-    print(f"TAMPER_TESTS_REJECTED={len(tests)}/26")
+    # 27-30: rev-1 regression tampers (SC12 Eq. 23 erratum, zero torque clipping, f_inner provenance, full-grid convergence)
+    expect_reject("T27_T1_corrupt_eq23_erratum", lambda r: patch_json(r/"data/theorem1_bounds.json", lambda d: d["numerical"]["sc12_eq24_audit"].__setitem__("computed_printed_eq23_third_term_XM_2.15", 2.36)), "python3 -B src/prove_theorem_1.py --verify")
+    expect_reject("T28_T5_inject_torque_clip", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["main_sweep"][0].__setitem__("torque_clip_count", 1)), "python3 -B src/prove_theorem_5.py --verify")
+    expect_reject("T29_T5_violate_f_inner_provenance", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["main_sweep"][-1].__setitem__("f_inner", 0.86)), "python3 -B src/prove_theorem_5.py --verify")
+    expect_reject("T30_T5_corrupt_full_grid_entry", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["full_grid_convergence"][0].__setitem__("eta", 0.99)), "python3 -B src/prove_theorem_5.py --verify")
+
+    print(f"TAMPER_TESTS_REJECTED={len(tests)}/30")
 
 
 if __name__ == "__main__":

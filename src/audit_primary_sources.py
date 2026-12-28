@@ -81,7 +81,7 @@ def compute_audit():
         sc24["printed_c_esc"],
         sc24["computed_c_esc_approx_inputs"],
         0.05,
-        "Exact Eq. (22) conservation yields (sqrt(2*a1/RE)-1)/(sqrt(a1/RE)-1)=1.692, whereas omitting -1 yields 2.363 (printed 2.3).",
+        "Printed Eq. (23) prints (sqrt(2*a1/a_R)-1)/(sqrt(a1/a_R)-1) = (sqrt(4.3)-1)/(sqrt(2.15)-1) = 2.303, matching 2.3 in Eq. (24); it has 1 where sqrt(R_E/a_R) belongs in both numerator and denominator. Exact Eq. (22) conservation yields (sqrt(2*a1/R_E)-1)/(sqrt(a1/R_E)-1) = 1.692 (1.691 at a_R=2.9 R_E, a1=2.15 a_R). Dropping '-1' from Eq. (22) gives 2.363 and is NOT the origin of 2.3.",
     )
 
     # 2. Salmon & Canup (2012) Eqs. (2), (3), (6), (7), (8)

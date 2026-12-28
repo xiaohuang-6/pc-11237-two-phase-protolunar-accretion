@@ -79,7 +79,18 @@ def symbolic_proofs():
     assert res_sc == 0, f"SC12 conservation residual: {res_sc}"
     checks.append({"id": "T1_sc12_conservation_identity", "residual": str(res_sc)})
 
-    # Check exact SC12 printed Eq. (23) escape coeff vs true conservation escape coeff
+    # Check exact SC12 printed Eq. (23) erratum diagnosis:
+    # Exact Eq. (22) solved for M_1/M_d gives third-term coeff (sqrt(2*X_M) - sqrt(1/alpha_R)) / (sqrt(X_M) - sqrt(1/alpha_R)).
+    # Printed Eq. (23) replaces sqrt(R_E/a_R) = 1/sqrt(alpha_R) with 1 in BOTH numerator and denominator:
+    # (sqrt(2*X_M) - 1) / (sqrt(X_M) - 1), which evaluates to 2.302535 at X_M = 2.15, matching 2.3 in Eq. (24).
+    c_esc_eq22_from_XM = (sp.sqrt(2 * XM) - 1 / sp.sqrt(aR_RE)) / (sp.sqrt(XM) - 1 / sp.sqrt(aR_RE))
+    c_esc_eq23_printed = (sp.sqrt(2 * XM) - 1) / (sp.sqrt(XM) - 1)
+    c_esc_exact_check = sp.simplify(c_esc_eq22_from_XM - (-sp.diff(eta0, f_esc)))
+    c_esc_sub_check = sp.simplify(c_esc_eq22_from_XM.subs(1 / sp.sqrt(aR_RE), 1) - c_esc_eq23_printed)
+    assert c_esc_exact_check == 0 and c_esc_sub_check == 0
+    checks.append({"id": "T1_sc12_eq23_erratum_diagnosis", "residual": "0"})
+
+    # Check exact SC12 affine coefficients:
     # True coeff of -f_esc is (sqrt(2)*s1 - 1) / (s1 - 1)
     c_l = sp.simplify(sp.diff(eta_sc12, l0))
     c_0 = sp.simplify(-eta_sc12.subs({l0: 0, f_esc: 0}))
@@ -324,9 +335,11 @@ def certify_numerical():
             "rel_err_sc12_approx": float(abs(c_m - gt_approx_sc12) / c_m),
         })
 
-    # Verify SC12 Eq. (24) vs exact conservation escape coefficient
+    # Verify SC12 Eq. (23) & (24) vs exact conservation escape coefficient (Eq. 22)
     c_l_p, c_0_p, c_esc_p = coeffs(sR_sc12, a1_sc12_print.sqrt())
     c_l_e, c_0_e, c_esc_e = coeffs(sR_exact, a1_sc12_exact.sqrt())
+    xm_sc12 = flint.arb(C.A_M_SC12_RATIO)
+    c_esc_eq23_printed = ((flint.arb(2) * xm_sc12).sqrt() - flint.arb(1)) / (xm_sc12.sqrt() - flint.arb(1))
     sc12_eq24_check = {
         "printed_c_l0": 1.14,
         "computed_c_l0_approx_inputs": float(c_l_p.mid()),
@@ -337,7 +350,9 @@ def certify_numerical():
         "printed_c_esc": 2.3,
         "computed_c_esc_approx_inputs": float(c_esc_p.mid()),
         "computed_c_esc_exact_inputs": float(c_esc_e.mid()),
-        "computed_no_minus1_test": float(((flint.arb(2).sqrt() * a1_sc12_print.sqrt()) / (a1_sc12_print.sqrt() - 1)).mid()),
+        "computed_printed_eq23_third_term_XM_2.15": float(c_esc_eq23_printed.mid()),
+        "rel_diff_printed_eq23_vs_eq24_2.3": float(abs(float(c_esc_eq23_printed.mid()) - 2.3) / 2.3),
+        "disproved_no_minus1_hypothesis": float(((flint.arb(2).sqrt() * a1_sc12_print.sqrt()) / (a1_sc12_print.sqrt() - 1)).mid()),
         "rel_err_c_esc_vs_printed": float(abs(float(c_esc_p.mid()) - 2.3) / float(c_esc_p.mid())),
     }
 
@@ -366,8 +381,8 @@ def build():
     sc = num["sc12_eq24_audit"]
     print(
         f"T1_BUILT sym={len(sym)} regimes={len(num['regimes'])} "
-        f"SC12_c_esc_exact={sc['computed_c_esc_approx_inputs']:.6f} vs printed={sc['printed_c_esc']} "
-        f"no_minus1={sc['computed_no_minus1_test']:.6f}"
+        f"SC12_c_esc_exact={sc['computed_c_esc_approx_inputs']:.6f} vs printed_eq24={sc['printed_c_esc']} "
+        f"printed_eq23={sc['computed_printed_eq23_third_term_XM_2.15']:.6f}"
     )
 
 
@@ -390,6 +405,8 @@ def verify():
             raise SystemExit(f"ERROR: T1 GT coeff m={b['m']} mismatch")
     if abs(saved["numerical"]["sc12_eq24_audit"]["computed_c_esc_approx_inputs"] - num["sc12_eq24_audit"]["computed_c_esc_approx_inputs"]) > 1e-14:
         raise SystemExit("ERROR: T1 SC12 Eq24 audit mismatch")
+    if abs(saved["numerical"]["sc12_eq24_audit"]["computed_printed_eq23_third_term_XM_2.15"] - num["sc12_eq24_audit"]["computed_printed_eq23_third_term_XM_2.15"]) > 1e-14:
+        raise SystemExit("ERROR: T1 SC12 Eq23 printed third term mismatch")
     if saved["numerical"]["uniform_sigma_f_table"] != num["uniform_sigma_f_table"]:
         raise SystemExit("ERROR: T1 uniform_sigma_f_table mismatch")
     print(f"T1_VERIFY_OK sym={len(sym)} regimes={len(num['regimes'])} gt_modes={len(num['goldreich_tremaine_cm'])}")
