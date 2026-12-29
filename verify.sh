@@ -45,7 +45,7 @@ python3 -B src/prove_theorem_5.py --verify
 python3 -B src/audit_legacy.py --verify
 python3 -B src/audit_primary_sources.py --verify
 
-echo "[9/9] 30-test adversarial tamper & refusal suite"
+echo "[9/9] 31-test adversarial tamper & refusal suite"
 python3 -B src/tamper_suite.py --verify
 
 PYC_COUNT="$(python3 -B -c 'import os; print(sum(1 for r,d,fs in os.walk(".") if ".git" not in r.split(os.sep) for f in fs if f.endswith((".pyc",".pyo"))))')"

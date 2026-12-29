@@ -43,7 +43,7 @@ def compute_synthesis():
     t1 = json.loads(T1_PATH.read_text(encoding="utf-8"))
     xR = float(flint.arb(C.R_ROCHE_RATIO).sqrt().mid())
 
-    if cpp.get("schema") != "pc-cpp-disk/2":
+    if cpp.get("schema") != "pc-cpp-disk/3":
         raise SystemExit(f"ERROR: unexpected disk_solver_results schema: {cpp.get('schema')}")
     if cpp.get("torque_limiter_present") is not False:
         raise SystemExit("ERROR: torque_limiter_present must be false")
@@ -66,6 +66,7 @@ def compute_synthesis():
         + cpp["martingale_tests"]
         + cpp["main_sweep"]
         + cpp["ablations"]
+        + cpp["tacc_sensitivity"]
     )
     max_merr = max(r["mass_rel_err"] for r in all_runs)
     max_lerr = max(r["L_rel_err"] for r in all_runs)
@@ -231,8 +232,48 @@ def compute_synthesis():
         "torque_clip_count": r["torque_clip_count"],
     } for r in cpp["ablations"]}
 
+    # Outer-disk accretion timescale sensitivity (t_acc = 0.05, 0.15, 0.50, 1.50 yr at N = 128)
+    tacc_map = {}
+    for r in cpp["tacc_sensitivity"]:
+        k = (r["M_d_ML"], r["x0"], r["f_v0"])
+        tag = f"tacc_{r['t_acc_yr']:.2f}"
+        tacc_map.setdefault(tag, {})[(r["stratified"],) + k] = r
+    tacc_cases = sorted({(r["M_d_ML"], r["x0"], r["f_v0"]) for r in cpp["tacc_sensitivity"]})
+    tacc_summary = {}
+    for ta_tag, ta_val in [("tacc_0.05", 0.05), ("tacc_0.15", 0.15), ("tacc_0.50", 0.50), ("tacc_1.50", 1.50)]:
+        rows_ta = []
+        max_abs_dd = 0.0
+        for (md, x0, fv) in tacc_cases:
+            if ta_tag == "tacc_0.15":
+                rm, rs = mix_map[(md, x0, fv)], strat_map[(md, x0, fv)]
+            else:
+                rm, rs = tacc_map[ta_tag][(False, md, x0, fv)], tacc_map[ta_tag][(True, md, x0, fv)]
+            bm, bs = mix_map[(md, x0, fv)], strat_map[(md, x0, fv)]
+            deta = rs["eta"] - rm["eta"]
+            dd = deta - (bs["eta"] - bm["eta"])
+            max_abs_dd = max(max_abs_dd, abs(dd))
+            rows_ta.append({
+                "M_d_ML": md,
+                "x0": x0,
+                "f_v0": fv,
+                "mix_eta": rm["eta"],
+                "strat_eta": rs["eta"],
+                "delta_eta": deta,
+                "delta_eta_shift_vs_0.15": dd,
+                "mix_aM_aR": rm["a_M_over_aR"],
+                "strat_aM_aR": rs["a_M_over_aR"],
+                "mix_f_inner": rm["f_inner"],
+                "strat_f_inner": rs["f_inner"],
+            })
+        tacc_summary[ta_tag] = {
+            "t_acc_yr": ta_val,
+            "n_cases": len(rows_ta),
+            "max_abs_delta_eta_shift_vs_0.15": max_abs_dd,
+            "cases": rows_ta,
+        }
+
     return {
-        "schema": "pc-theorem/2",
+        "schema": "pc-theorem/3",
         "problem": "PC-011237",
         "theorem": "T5_coupled_two_phase_continuum_synthesis",
         "total_cpp_runs": len(all_runs),
@@ -275,6 +316,7 @@ def compute_synthesis():
         },
         "md_min_table": md_min_table,
         "ablations": abl,
+        "tacc_sensitivity": tacc_summary,
     }
 
 
@@ -314,6 +356,8 @@ def verify():
         raise SystemExit("ERROR: T5 md_min_table mismatch")
     if saved["ablations"] != cur["ablations"]:
         raise SystemExit("ERROR: T5 ablations mismatch")
+    if saved["tacc_sensitivity"] != cur["tacc_sensitivity"]:
+        raise SystemExit("ERROR: T5 tacc_sensitivity mismatch")
     print(
         f"T5_VERIFY_OK runs={cur['total_cpp_runs']} clips=0 "
         f"gt_err={cur['max_gt_coeff_rel_err_vs_mpmath']:.2e} "

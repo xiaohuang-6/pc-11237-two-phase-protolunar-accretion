@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""30 adversarial mathematical, code, data, refusal, and manifest SHA-256 tamper tests.
+"""31 adversarial mathematical, code, data, refusal, and manifest SHA-256 tamper tests.
 
 Copies repo into a temp directory before mutating; never modifies repository files.
 Refuses python3 -O.
@@ -101,8 +101,9 @@ def main():
     expect_reject("T28_T5_inject_torque_clip", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["main_sweep"][0].__setitem__("torque_clip_count", 1)), "python3 -B src/prove_theorem_5.py --verify")
     expect_reject("T29_T5_violate_f_inner_provenance", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["main_sweep"][-1].__setitem__("f_inner", 0.86)), "python3 -B src/prove_theorem_5.py --verify")
     expect_reject("T30_T5_corrupt_full_grid_entry", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["full_grid_convergence"][0].__setitem__("eta", 0.99)), "python3 -B src/prove_theorem_5.py --verify")
+    expect_reject("T31_T5_corrupt_tacc_entry", lambda r: patch_json(r/"data/disk_solver_results.json", lambda d: d["tacc_sensitivity"][0].__setitem__("eta", 0.99)), "python3 -B src/prove_theorem_5.py --verify")
 
-    print(f"TAMPER_TESTS_REJECTED={len(tests)}/30")
+    print(f"TAMPER_TESTS_REJECTED={len(tests)}/31")
 
 
 if __name__ == "__main__":

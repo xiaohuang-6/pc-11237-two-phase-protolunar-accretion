@@ -179,7 +179,8 @@
       "id": "MR01",
       "source": "Downey & Canup (2026), Icarus 459, 117208",
       "doi": "10.1016/j.icarus.2026.117208",
-      "access": "Crossref metadata verified; ScienceDirect HTTP 403 paywall (not bypassed)",
+      "abstract_url": "https://cosmochemistry-papers.com/2026/06/29/rapidly-accreting-the-moon-from-an-extended-canonical-disk/",
+      "access": "Crossref metadata verified; readable abstract checked via Cosmochemistry Papers mirror (reports vertically stratified inner melt and vapor lowers final Moon mass by 20% on average vs well-mixed); ScienceDirect HTTP 403 paywall not bypassed",
       "role": "card source 2 (progress)"
     },
     {

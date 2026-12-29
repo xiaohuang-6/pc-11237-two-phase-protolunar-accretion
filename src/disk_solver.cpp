@@ -134,6 +134,7 @@ struct SimResult {
     double alpha_v = 0.0;
     double f_esc = 0.0;
     double R_p_km = 0.0;
+    double t_acc_yr = 0.0;
     bool torque_on = true;
     double torque_scale = 1.0;
     double smooth_w = 0.04;
@@ -681,6 +682,7 @@ SimResult run_simulation(const SimConfig& cfg, const std::vector<GTMode>& gt_tab
     res.alpha_v = cfg.alpha_v;
     res.f_esc = cfg.f_esc;
     res.R_p_km = cfg.R_p_km;
+    res.t_acc_yr = cfg.t_acc_yr;
     res.torque_on = cfg.torque_on;
     res.torque_scale = cfg.torque_scale;
     res.smooth_w = cfg.smooth_w;
@@ -796,6 +798,7 @@ void write_result_json(std::ostream& o, const SimResult& r) {
       << "\"alpha_v\":" << r.alpha_v << ","
       << "\"f_esc\":" << r.f_esc << ","
       << "\"R_p_km\":" << r.R_p_km << ","
+      << "\"t_acc_yr\":" << r.t_acc_yr << ","
       << "\"torque_on\":" << (r.torque_on ? "true" : "false") << ","
       << "\"torque_scale\":" << r.torque_scale << ","
       << "\"smooth_w\":" << r.smooth_w << ","
@@ -1020,7 +1023,45 @@ int main(int argc, char** argv) {
     push_abl("strat_alphav_1e-3", true, 2.0, 1.52, 0.85, true, 1.0, 0.04, true, 100.0, 2000.0, 2.0e11, 0.05, 1.0e-3);
     push_abl("strat_alphav_0_x169", true, 2.0, 1.69, 0.50, true, 1.0, 0.04, true, 100.0, 2000.0, 2.0e11, 0.05, 0.0);
 
-    // 7. Legacy solve.cpp grid-dependence diagnostic
+    // 7. Outer-disk accretion timescale sensitivity (N = 128, t_acc = 0.05, 0.50, 1.50 yr;
+    //    t_acc = 0.15 yr baseline runs are already in main_sweep)
+    std::vector<SimResult> tacc_results;
+    const std::vector<std::tuple<double, double, double>> tacc_cases = {
+        {2.0, 1.52, 0.00},
+        {2.0, 1.52, 0.85},
+        {2.0, 1.69, 0.50},
+        {2.0, 1.69, 0.85},
+        {2.0, 1.86, 0.50},
+        {2.0, 1.98, 0.85},
+        {1.5, 1.69, 0.85},
+        {2.5, 1.52, 0.00},
+        {3.0, 1.98, 0.85},
+    };
+    for (double ta : {0.05, 0.50, 1.50}) {
+        for (const auto& [md, x0, fv] : tacc_cases) {
+            for (bool strat : {false, true}) {
+                std::ostringstream lb;
+                lb << "tacc_" << std::fixed << std::setprecision(2) << ta
+                   << "_" << (strat ? "strat" : "mix")
+                   << "_Md" << std::setprecision(1) << md
+                   << "_x" << std::setprecision(2) << x0
+                   << "_fv" << std::setprecision(2) << fv;
+                SimConfig c;
+                c.label = lb.str();
+                c.stratified = strat;
+                c.N = 128;
+                c.M_d_ML = md;
+                c.x0 = x0;
+                c.sigma_x = 0.16;
+                c.f_v0 = fv;
+                c.t_acc_yr = ta;
+                c.t_max_yr = 400.0;
+                tacc_results.push_back(run_simulation(c, gt_tab));
+            }
+        }
+    }
+
+    // 8. Legacy solve.cpp grid-dependence diagnostic
     std::vector<LegacyGridPoint> legacy_pts;
     for (int N : {32, 64, 128}) {
         legacy_pts.push_back(run_legacy_diagnostic(N));
@@ -1034,7 +1075,7 @@ int main(int argc, char** argv) {
     }
     out << std::setprecision(15);
     out << "{\n";
-    out << "  \"schema\": \"pc-cpp-disk/2\",\n";
+    out << "  \"schema\": \"pc-cpp-disk/3\",\n";
     out << "  \"problem\": \"PC-011237\",\n";
     out << "  \"h0_cgs\": " << h0_exact() << ",\n";
     out << "  \"x_R\": " << kXR << ",\n";
@@ -1060,6 +1101,7 @@ int main(int argc, char** argv) {
     dump_vec("martingale_tests", mart_results, true);
     dump_vec("main_sweep", sweep_results, true);
     dump_vec("ablations", abl_results, true);
+    dump_vec("tacc_sensitivity", tacc_results, true);
     out << "  \"legacy_grid_diagnostic\": [\n";
     for (size_t i = 0; i < legacy_pts.size(); ++i) {
         const auto& p = legacy_pts[i];
@@ -1087,8 +1129,10 @@ int main(int argc, char** argv) {
     scan(mart_results);
     scan(sweep_results);
     scan(abl_results);
+    scan(tacc_results);
     const size_t n_total = conv_results.size() + full_grid_results.size() + full_dt_results.size()
-                         + mart_results.size() + sweep_results.size() + abl_results.size();
+                         + mart_results.size() + sweep_results.size() + abl_results.size()
+                         + tacc_results.size();
     std::cout << std::setprecision(3) << std::scientific
               << "CPP17_DISK_OK runs=" << n_total
               << " max_mass_err=" << max_merr
